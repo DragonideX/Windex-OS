@@ -1,0 +1,12 @@
+[importlinter]
+root_packages =
+    windex
+
+[importlinter:contract:architecture_layers]
+name = Windex v1.0.0 architecture layers
+type = layers
+layers =
+    windex.gui windex.cli windex.desktop windex.open_exe
+    windex.manager
+    windex.analyzer windex.resolver windex.prefix windex.wine
+    windex.core

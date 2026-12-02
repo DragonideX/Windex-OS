@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools==75.8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "windex-os"
+version = "0.1.0"
+description = "A Linux desktop compatibility manager for Windows applications"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "Windex OS contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.5",
+    "ruff==0.11.0",
+    "mypy==1.15.0",
+    "import-linter==2.1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["windex*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "integration: tests requiring external programs or a configured desktop environment",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["windex.core", "windex.analyzer", "windex.resolver", "windex.manager"]
