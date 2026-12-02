@@ -8,5 +8,6 @@ type = layers
 layers =
     windex.gui windex.cli windex.desktop windex.open_exe
     windex.manager
-    windex.analyzer windex.resolver windex.prefix windex.wine
+    windex.analyzer windex.resolver
+    windex.prefix windex.wine
     windex.core
