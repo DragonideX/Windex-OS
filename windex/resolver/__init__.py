@@ -1,0 +1,1 @@
+"""Deterministic compatibility plan resolution."""
